@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://c7rx8rtga1evd"]
+
+[ext_resource type="Script" uid="uid://c1xxv0uilikpw" path="res://scripts/options_menu.gd" id="1_ijpji"]
+[ext_resource type="Shader" uid="uid://igr2m8rel8mg" path="res://shaders/background.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_shader")
+
+[node name="OptionsMenu" type="Control" unique_id=1137893042]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ijpji")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1712522809]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="." unique_id=73584655]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 90.0
+offset_bottom = 220.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 70
+text = "OPCIONES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1185275347]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 330.0
+offset_right = 220.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+theme_override_constants/separation = 28
+
+[node name="RoomButton" type="Button" parent="Buttons" unique_id=1860585520]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+
+[node name="ModeButton" type="Button" parent="Buttons" unique_id=1646724603]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+
+[node name="DifficultyButton" type="Button" parent="Buttons" unique_id=320851262]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+
+[node name="ControlButton" type="Button" parent="Buttons" unique_id=527098626]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+
+[node name="SoundButton" type="Button" parent="Buttons" unique_id=1107626799]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+
+[node name="BackButton" type="Button" parent="Buttons" unique_id=650611807]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Volver"
+
+[connection signal="pressed" from="Buttons/RoomButton" to="." method="_on_room_pressed"]
+[connection signal="pressed" from="Buttons/ModeButton" to="." method="_on_mode_pressed"]
+[connection signal="pressed" from="Buttons/DifficultyButton" to="." method="_on_difficulty_pressed"]
+[connection signal="pressed" from="Buttons/ControlButton" to="." method="_on_control_pressed"]
+[connection signal="pressed" from="Buttons/SoundButton" to="." method="_on_sound_pressed"]
+[connection signal="pressed" from="Buttons/BackButton" to="." method="_on_back_pressed"]

@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://d3ya4tx4ykjij"]
+
+[ext_resource type="Script" uid="uid://bi4yqn014jdbx" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Shader" uid="uid://igr2m8rel8mg" path="res://shaders/background.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_shader")
+
+[node name="MainMenu" type="Control" unique_id=1152440866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=343807896]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainBox" type="Control" parent="." unique_id=1290774008]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="MainBox" unique_id=27491077]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 330.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 84
+text = "BRICK
+BREAKER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="MainBox" unique_id=1562124971]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 420.0
+offset_right = 220.0
+offset_bottom = 1170.0
+grow_horizontal = 2
+theme_override_constants/separation = 28
+
+[node name="PlayButton" type="Button" parent="MainBox/Buttons" unique_id=1326231306]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Jugar"
+
+[node name="VersusButton" type="Button" parent="MainBox/Buttons" unique_id=276271406]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "2 Jugadores (VS)"
+
+[node name="RecordButton" type="Button" parent="MainBox/Buttons" unique_id=507398361]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Puntuación máxima"
+
+[node name="OptionsButton" type="Button" parent="MainBox/Buttons" unique_id=886085717]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Opciones"
+
+[node name="HowToButton" type="Button" parent="MainBox/Buttons" unique_id=1254757199]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Cómo jugar"
+
+[node name="QuitButton" type="Button" parent="MainBox/Buttons" unique_id=271359544]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Salir"
+
+[node name="RecordBox" type="Control" parent="." unique_id=1968385364]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RecordTitle" type="Label" parent="RecordBox" unique_id=176346007]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 300.0
+offset_bottom = 380.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "PUNTUACIÓN MÁXIMA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RecordValue" type="Label" parent="RecordBox" unique_id=1032406646]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 440.0
+offset_bottom = 580.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 110
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RecordButtons" type="VBoxContainer" parent="RecordBox" unique_id=1504410196]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 760.0
+offset_right = 220.0
+offset_bottom = 880.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="RecordBackButton" type="Button" parent="RecordBox/RecordButtons" unique_id=615776047]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Volver"
+
+[node name="CornerRight" type="Button" parent="." unique_id=310167607]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -130.0
+offset_bottom = 130.0
+grow_horizontal = 0
+focus_mode = 0
+action_mode = 0
+flat = true
+
+[node name="CornerLeft" type="Button" parent="." unique_id=2014489043]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_right = 130.0
+offset_bottom = 130.0
+focus_mode = 0
+action_mode = 0
+flat = true
+
+[connection signal="pressed" from="MainBox/Buttons/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MainBox/Buttons/VersusButton" to="." method="_on_versus_pressed"]
+[connection signal="pressed" from="MainBox/Buttons/RecordButton" to="." method="_on_record_pressed"]
+[connection signal="pressed" from="MainBox/Buttons/OptionsButton" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MainBox/Buttons/HowToButton" to="." method="_on_howto_pressed"]
+[connection signal="pressed" from="MainBox/Buttons/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="RecordBox/RecordButtons/RecordBackButton" to="." method="_on_record_back_pressed"]
+[connection signal="pressed" from="CornerRight" to="." method="_on_corner_right_pressed"]
+[connection signal="pressed" from="CornerLeft" to="." method="_on_corner_left_pressed"]

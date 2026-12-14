@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dcb8igdh3dhol"]
+
+[ext_resource type="Script" uid="uid://br6ermohh81ry" path="res://scripts/versus.gd" id="1_bg3ww"]
+
+[node name="Versus" type="Node2D" unique_id=208577586]
+script = ExtResource("1_bg3ww")
